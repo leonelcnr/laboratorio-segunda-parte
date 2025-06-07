@@ -3,36 +3,21 @@
 class Usuario
 {
     private $usuario;
-    private $listaTareas;
+    private $tareas;
+    private $tareasTerminadas;
 
     public function __construct($usuario)
     {
         $this->usuario = $usuario;
-        $this->listaTareas = array();
+        $this->tareas = array();
+        $this->tareasTerminadas = array();
     }
 
     public function __destruct()
     {
-        // destructor
+        // dest
     }
 
-    // public function __call()
-    // {
-    //     echo "metodo no existe";
-    //     // metodo para metodos que no existen
-    // }
-
-    // public function __get()
-    // {
-    //     echo "variable no existe";
-    //     // metodos para obtener variables que no existen
-    // }
-
-    // public function __set()
-    // {
-    //     echo "variable no existe";
-    //     // metodos para establecer variables que no existen
-    // }
 
     public function getUsuario()
     {
@@ -41,18 +26,40 @@ class Usuario
 
     public function agregarTarea($tarea)
     {
-        $this->listaTareas[] = $tarea;
+        $this->tareas[] = $tarea;
     }
 
-    public function eliminarTarea($indice)
+    public function borrarTodo()
     {
-        if ($indice >= 0 && $indice < count($this->listaTareas)) {
-            unset($this->listaTareas[$indice]);
+        $this->tareas = array();
+        $this->tareasTerminadas = array();
+    }
+
+
+    public function eliminarTarea($elementoAEliminar, $lista)
+    {
+        $indice = array_search($elementoAEliminar, $lista, true);
+
+        if ($indice !== false) {
+            unset($this->tareas[$indice]);
+            // return 'borrado';
         }
+        // return 'noborrado';
     }
 
-    public function getListaTareas()
+
+    public function getTareas()
     {
-        return $this->listaTareas;
+        return $this->tareas;
+    }
+
+    public function getTareasTerminadas()
+    {
+        return $this->tareasTerminadas;
+    }
+
+    public function agregarTareaTerminada($tarea)
+    {
+        $this->tareasTerminadas[] = $tarea;
     }
 }
