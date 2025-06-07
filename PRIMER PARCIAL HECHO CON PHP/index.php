@@ -21,6 +21,7 @@ session_start();
             header('Location: tareas.php');
             exit();
         }
+        echo "Ingrese un usuario";
     }
     ?>
     <section>
