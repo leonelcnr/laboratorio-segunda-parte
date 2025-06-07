@@ -61,6 +61,7 @@ session_start();
         if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["salir"]) && !empty($_POST['salir'])) {
             session_destroy();
             header("Location: index.php");
+
             exit();
         }
     }
