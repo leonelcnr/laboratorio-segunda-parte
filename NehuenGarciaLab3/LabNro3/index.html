@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styleSistema.css">
+    <script type="text/javascript" src="js/main.js" defer></script>
+    <title>Sistema de Supermercado y B&uacute;squedas</title>
+</head>
+<body>
+    <header>
+        <h1>Sistema de Supermercado y B&uacute;squedas de Productos</h1>
+    </header>
+    <section>
+        <article>
+            <div>
+                <fieldset>
+                    <legend>Busqueda y Filtros</legend>
+                    <label for="filtroBusqueda">Seleccione el filtro de b&uacute;squeda</label>
+                    <select name="filtroBusqueda" id="filtroBusqueda" onchange="agregarInputs();">
+                        <option value="" disabled selected>Agrega Un Filtro</option>
+                        <option value="Producto">Producto</option>
+                        <option value="Ubicacion">Ubicacion</option>
+                        <option value="ProductoUbicacion">Prodcuto y Ubicacion</option>
+                    </select>
+                </fieldset> 
+            </div>
+            <div id="contenedorInput">
+            </div>
+            <div id="mensajeError"></div>
+            <div id="contendorBusquedas">
+            </div>
+            <div id="contenedorDetalles">
+            </div>
+        </article>
+    </section>
+    <footer>Consumidores Unidos</footer>
+</body>
+</html>
